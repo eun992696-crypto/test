@@ -1,0 +1,618 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>자동 보고서 생성 서비스 - 매월 반복되는 보고서 작성, 이제 그만!</title>
+    <meta name="description" content="체크리스트와 사진만 찍으면 QR코드 하나로 완성되는 스마트 보고서. 매월 반복되는 보고서 작성 스트레스에서 해방되세요.">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            line-height: 1.6;
+            color: #333;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            text-align: center;
+            padding: 80px 0;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+            line-height: 1.2;
+        }
+
+        .hero h2 {
+            font-size: 1.5rem;
+            font-weight: 400;
+            margin-bottom: 2rem;
+            opacity: 0.9;
+        }
+
+        .hero .key-messages {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin-top: 3rem;
+            flex-wrap: wrap;
+        }
+
+        .key-message {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 1rem 1.5rem;
+            border-radius: 10px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        /* Problem Section */
+        .problem {
+            background: #f8f9fa;
+            padding: 80px 0;
+        }
+
+        .problem h2 {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 3rem;
+            color: #2c3e50;
+        }
+
+        .problem-cases {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        .problem-case {
+            background: white;
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .problem-case h3 {
+            color: #e74c3c;
+            margin-bottom: 1rem;
+            font-size: 1.2rem;
+        }
+
+        .problem-case ul {
+            list-style: none;
+        }
+
+        .problem-case li {
+            margin-bottom: 0.5rem;
+            color: #666;
+        }
+
+        .problem-case li:before {
+            content: "❌ ";
+            margin-right: 0.5rem;
+        }
+
+        .data-highlight {
+            background: linear-gradient(135deg, #ff6b6b, #ee5a24);
+            color: white;
+            padding: 2rem;
+            border-radius: 15px;
+            text-align: center;
+            margin-top: 2rem;
+        }
+
+        .data-highlight h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .data-highlight p {
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+
+        /* Features Section */
+        .features {
+            padding: 80px 0;
+            background: white;
+        }
+
+        .features h2 {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 3rem;
+            color: #2c3e50;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 3rem;
+        }
+
+        .feature {
+            text-align: center;
+            padding: 2rem;
+        }
+
+        .feature-icon {
+            font-size: 4rem;
+            margin-bottom: 1.5rem;
+            display: block;
+        }
+
+        .feature h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            color: #2c3e50;
+        }
+
+        .feature p {
+            color: #666;
+            margin-bottom: 1rem;
+        }
+
+        .feature .benefit {
+            background: #e8f5e8;
+            padding: 1rem;
+            border-radius: 10px;
+            color: #27ae60;
+            font-weight: 500;
+        }
+
+        /* Value Proposition */
+        .value-prop {
+            background: #e3f2fd;
+            padding: 80px 0;
+        }
+
+        .value-prop h2 {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 3rem;
+            color: #2c3e50;
+        }
+
+        .comparison-table {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            margin-bottom: 3rem;
+        }
+
+        .comparison-table table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .comparison-table th,
+        .comparison-table td {
+            padding: 1.5rem;
+            text-align: center;
+            border-bottom: 1px solid #eee;
+        }
+
+        .comparison-table th {
+            background: #f8f9fa;
+            font-weight: 600;
+            color: #2c3e50;
+        }
+
+        .comparison-table .before {
+            color: #e74c3c;
+        }
+
+        .comparison-table .after {
+            color: #27ae60;
+        }
+
+        .effects {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+
+        .effect {
+            background: white;
+            padding: 2rem;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .effect h3 {
+            color: #27ae60;
+            margin-bottom: 1rem;
+        }
+
+        /* Early Bird */
+        .early-bird {
+            background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 50%, #fecfef 100%);
+            padding: 80px 0;
+            text-align: center;
+        }
+
+        .early-bird h2 {
+            font-size: 2.5rem;
+            margin-bottom: 3rem;
+            color: #2c3e50;
+        }
+
+        .benefits-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        .benefit {
+            background: white;
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .benefit h3 {
+            color: #e91e63;
+            margin-bottom: 1rem;
+        }
+
+        /* CTA Section */
+        .cta {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 80px 0;
+            text-align: center;
+        }
+
+        .cta h2 {
+            font-size: 2.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .cta p {
+            font-size: 1.2rem;
+            margin-bottom: 1rem;
+            opacity: 0.9;
+        }
+
+        .email-form {
+            max-width: 500px;
+            margin: 3rem auto;
+            background: rgba(255, 255, 255, 0.1);
+            padding: 2rem;
+            border-radius: 15px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 1rem;
+            border: none;
+            border-radius: 10px;
+            font-size: 1rem;
+            background: rgba(255, 255, 255, 0.9);
+            color: #333;
+        }
+
+        .form-group input::placeholder {
+            color: #666;
+        }
+
+        .cta-button {
+            background: #ff6b6b;
+            color: white;
+            padding: 1rem 2rem;
+            border: none;
+            border-radius: 10px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            width: 100%;
+            transition: all 0.3s ease;
+        }
+
+        .cta-button:hover {
+            background: #ff5252;
+            transform: translateY(-2px);
+        }
+
+        .trust-elements {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin-top: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .trust-element {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 1rem 1.5rem;
+            border-radius: 10px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .final-message {
+            margin-top: 3rem;
+            font-size: 1.3rem;
+            font-weight: 500;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .hero h2 {
+                font-size: 1.2rem;
+            }
+
+            .hero .key-messages {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .problem h2,
+            .features h2,
+            .value-prop h2,
+            .early-bird h2,
+            .cta h2 {
+                font-size: 2rem;
+            }
+
+            .comparison-table {
+                overflow-x: auto;
+            }
+
+            .comparison-table table {
+                min-width: 500px;
+            }
+
+            .trust-elements {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .container {
+                padding: 0 15px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero {
+                padding: 60px 0;
+            }
+
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .problem,
+            .features,
+            .value-prop,
+            .early-bird,
+            .cta {
+                padding: 60px 0;
+            }
+
+            .email-form {
+                margin: 2rem auto;
+                padding: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <h1>매월 반복되는 보고서 작성, 이제 그만!</h1>
+            <h2>체크리스트와 사진만 찍으면, QR코드 하나로 완성되는 스마트 보고서</h2>
+            
+            <div class="key-messages">
+                <div class="key-message">
+                    📸 사진 촬영 → ✅ 체크리스트 → 📄 자동 보고서 완성
+                </div>
+                <div class="key-message">
+                    복잡한 양식 작성은 이제 과거의 일입니다
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Problem Section -->
+    <section class="problem">
+        <div class="container">
+            <h2>이런 경험, 당신도 있지 않나요?</h2>
+            
+            <div class="problem-cases">
+                <div class="problem-case">
+                    <h3>박민수 차장 (45세, 건설업)</h3>
+                    <ul>
+                        <li>매월 현장 보고서 작성에 3-4시간 소요</li>
+                        <li>복잡한 양식 때문에 실수 발생</li>
+                        <li>사진 정리하고 문서 작성하는 반복 업무</li>
+                    </ul>
+                </div>
+                
+                <div class="problem-case">
+                    <h3>김지연 과장 (37세, 학부모)</h3>
+                    <ul>
+                        <li>아이 학습 보고서 작성이 부담</li>
+                        <li>여러 항목 체크하고 사진 첨부하는 번거로움</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="data-highlight">
+                <h3>📈 직장인 76%가 반복 보고서 업무로 인한 스트레스 경험</h3>
+                <p>📈 월평균 보고서 작성 시간: 12시간 (업무 효율성 저하의 주범)</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features">
+        <div class="container">
+            <h2>3단계로 끝나는 혁신적인 보고서 자동화</h2>
+            
+            <div class="features-grid">
+                <div class="feature">
+                    <span class="feature-icon">🤳</span>
+                    <h3>모바일 체크리스트 & 사진 업로드</h3>
+                    <p><strong>기능:</strong> 간편 기능 보고 촬영</p>
+                    <div class="benefit">현장에서 바로 체크, 별도 정리 불필요</div>
+                </div>
+                
+                <div class="feature">
+                    <span class="feature-icon">📄</span>
+                    <h3>자동 보고서 생성</h3>
+                    <p><strong>기능:</strong> 보고서 템플릿 자동 작성</p>
+                    <div class="benefit">버튼 1번 클릭 → PDF 보고서 즉시 생성</div>
+                </div>
+                
+                <div class="feature">
+                    <span class="feature-icon">📱</span>
+                    <h3>QR코드 간편 공유</h3>
+                    <p><strong>기능:</strong> QR코드로 해당 볼이디어 안전등급 즉시 확인</p>
+                    <div class="benefit">링크 복사 없이 QR 스캔만으로 보고서 열람</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Value Proposition -->
+    <section class="value-prop">
+        <div class="container">
+            <h2>이제 당신의 시간은 더 소중한 일에 사용하세요</h2>
+            
+            <div class="comparison-table">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>기존 방식</th>
+                            <th>우리 서비스</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td class="before">⏰ 보고서 작성 3-4시간</td>
+                            <td class="after">⚡ 10분 만에 완료</td>
+                        </tr>
+                        <tr>
+                            <td class="before">📝 복잡한 양식 작성</td>
+                            <td class="after">📸 사진과 체크만</td>
+                        </tr>
+                        <tr>
+                            <td class="before">💻 PC에서만 작업 가능</td>
+                            <td class="after">📱 언제 어디서나 모바일로</td>
+                        </tr>
+                        <tr>
+                            <td class="before">📧 이메일 첨부 전송</td>
+                            <td class="after">🔗 QR코드로 즉시 공유</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="effects">
+                <div class="effect">
+                    <h3>✅ 월 12시간 업무시간 단축</h3>
+                    <p>본업에 집중</p>
+                </div>
+                <div class="effect">
+                    <h3>✅ 실수 없는 정확한 보고서</h3>
+                    <p>신뢰도 향상</p>
+                </div>
+                <div class="effect">
+                    <h3>✅ 언제든 확인 가능한 QR 공유</h3>
+                    <p>소통 효율성 증대</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Early Bird Section -->
+    <section class="early-bird">
+        <div class="container">
+            <h2>지금 사전 신청하면 특별 혜택을 드려요!</h2>
+            
+            <div class="benefits-grid">
+                <div class="benefit">
+                    <h3>🎯 6개월 무료 이용권</h3>
+                    <p>정가 15만원</p>
+                </div>
+                <div class="benefit">
+                    <h3>🎁 맞춤형 템플릿 제작 서비스</h3>
+                    <p>추가 비용 없음</p>
+                </div>
+                <div class="benefit">
+                    <h3>⭐ 1:1 설정 지원 & 사용법 교육</h3>
+                </div>
+                <div class="benefit">
+                    <h3>💬 우선 피드백 반영</h3>
+                    <p>서비스 개선에 직접 참여</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta">
+        <div class="container">
+            <h2>사전 신청하고 나만의 자동 보고서 체험하기</h2>
+            <p>이메일 주소만 입력하면 완료!</p>
+            <p>출시 즉시 우선 체험 기회를 드립니다</p>
+            <p>스팸 없음, 언제든 수신거부 가능</p>
+            
+            <div class="email-form">
+                <form action="https://formspree.io/f/YOUR_FORM_ID" method="POST">
+                    <div class="form-group">
+                        <input type="email" name="email" placeholder="이메일 주소를 입력하세요" required>
+                    </div>
+                    <button type="submit" class="cta-button">📧 얼리버드 알림 신청 (무료)</button>
+                </form>
+            </div>
+
+            <div class="trust-elements">
+                <div class="trust-element">✅ 개인정보 보호 100% 보장</div>
+                <div class="trust-element">✅ 5,000명 한정 사전 신청</div>
+                <div class="trust-element">✅ 출시 예정: 2024년 12월</div>
+            </div>
+
+            <div class="final-message">
+                <p>💡 <strong>"매월 반복되는 보고서 스트레스, 이제 끝낼 때가 되지 않았나요?"</strong></p>
+                <p><strong>지금 신청하고 업무 혁신을 경험해보세요!</strong></p>
+            </div>
+        </div>
+    </section>
+</body>
+</html>
